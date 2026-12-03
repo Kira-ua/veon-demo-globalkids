@@ -1,5 +1,6 @@
 ---
 const tel = "tel:+380674081655";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const links = [
   ["Напрями", "#napriamy"],
   ["Безпека", "#bezpeka"],
@@ -11,7 +12,7 @@ const links = [
 <header class="site-header" data-rec="R-005, R-006">
   <div class="container site-header__bar">
     <a class="site-header__logo" href="#top" aria-label="GlobalKids — на початок сторінки">
-      <img src="/logo.svg" alt="GlobalKids" width="184" height="40" />
+      <img src={`${base}logo.svg`} alt="GlobalKids" width="184" height="40" />
     </a>
     <nav class="site-header__nav" aria-label="Основне меню">
       <ul>

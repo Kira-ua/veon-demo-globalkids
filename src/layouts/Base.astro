@@ -2,9 +2,12 @@
 import "../styles/tokens.css";
 import "../styles/global.css";
 import "../styles/site.css";
+import fontDisplay from "../assets/fonts/FixelDisplay-ExtraBold.woff2?url";
+import fontText from "../assets/fonts/FixelText-Regular.woff2?url";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <!doctype html>
 <html lang={lang} data-rec="R-006">
@@ -19,9 +22,9 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#F7F4FB" />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/FixelText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}logo.svg`} type="image/svg+xml" />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontText} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top" data-rec="R-008, R-013, R-014">
