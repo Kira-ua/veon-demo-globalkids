@@ -1,0 +1,338 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import GrowthLine from "../components/GrowthLine.astro";
+import pupil from "../assets/hero-pupil-cutout.png";
+import team from "../assets/team-1920.jpg";
+
+const tel = "tel:+380674081655";
+const note = "Розділ у розробці";
+const ig = "https://www.instagram.com/_globalkids_/";
+const fb = "https://www.facebook.com/GlobalKidsLviv";
+const yt = "https://www.youtube.com/@globalkids-ua";
+const route = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+const title = "GlobalKids — приватний садочок, школа і гімназія у Львові";
+const description = "Садочок 2–5 років, нульовий клас, школа повного дня 0–9 і гімназія Middle 5–9 у Львові та Брюховичах. Ціни, вступ, запис на екскурсію.";
+
+const rows = [
+  { id: "sadochok", cls: "sadok", from: 1, to: 5, age: "2–5", unit: "років", name: "Садочок GlobalKids",
+    facts: ["Щодня 8:30–19:00", "вул. Наукова, 5а"], price: "17 000 грн", per: "на місяць" },
+  { id: "nulovyi", cls: "nulovyi", from: 5, to: 6, age: "0", unit: "клас", name: "Нульовий клас",
+    facts: ["Легкий та м’який старт у школі", "Малоголосківська, 30а · Брюховичі, Широка, 3а"], price: "$5 000", per: "на рік" },
+  { id: "shkola", cls: "shkola", from: 5, to: 15, age: "0–9", unit: "класи", name: "Школа GlobalKids",
+    facts: ["Школа повного дня 9:00–19:00", "Малоголосківська, 30а · Зелена, 115а · Брюховичі, Широка, 3а"], price: "$6 500", per: "на рік" },
+  { id: "middle", cls: "middle", from: 10, to: 15, age: "5–9", unit: "класи", name: "GlobalKids Middle",
+    facts: ["Приватна гімназія повного дня", "Окремий академічний продукт в освітній екосистемі"], price: "", per: "" },
+];
+
+const safety = [
+  "Сертифіковані укриття — заняття тривають і під час тривог",
+  "Автономні генератори",
+  "Закрита територія під охороною",
+  "Онлайн-доступ батьків до відеокамер зі звуком",
+];
+
+const included = [
+  "Повний день 9:00–19:00",
+  "Психолог і куратор класу",
+  "Класи до 15 дітей",
+  "НУШ та авторські напрямки",
+  "Гуртки, експедиції й табори",
+  "Домашні завдання — у школі",
+  "Охорона і відеоспостереження",
+  "Медичний і психологічний супровід",
+];
+
+const courses = ["Reading and thinking", "Reading club", "Data science", "Computer science", "Human and world", "Leader in me", "English club", "МОНіДО", "Майстершеф", "Tasty read", "Арт-терапія (1 клас)", "Казкотерапія (0 клас)"];
+const electives = ["Мистецтво", "Шахи", "Настільні ігри", "Театр", "Сучасні танці"];
+
+const quotes = [
+  { t: "Укриття, старт занять о 9:00, відеоспостереження, гуртки… Я спокійна.", w: "Малоголосківська, 1 клас" },
+  { t: "Я бачу, як дитина розвивається, стає більш самостійною, відкриває для себе нове і почувається в безпеці.", w: "Малоголосківська, 2 клас" },
+  { t: "Від навчання до гуртків і домашньої роботи в школі. Це дуже зручно.", w: "Зелена, 4 клас" },
+  { t: "Нашій дитині дуже подобається в GlobalKids. Це означає, що вчителі можуть зацікавити і навчання проходить у радість.", w: "Брюховичі, 1 клас" },
+];
+
+const steps = [
+  ["Дзвінок або заявка", "Зателефонуйте — домовимося про зручний час."],
+  ["Персональна екскурсія", "Побачите простір і познайомитеся з командою."],
+  ["Розмова з психологом", "Дитина знайомиться зі шкільним психологом — без «екзаменування»."],
+  ["Оцінювання знань", "Для зарахування до гімназії — оцінювання академічних знань."],
+  ["Документи", "Перелік отримаєте на зустрічі з адміністрацією."],
+  ["Оплата", "За обраним форматом, у визначені терміни."],
+];
+
+const places = [
+  { a: "вул. Малоголосківська, 30а", city: "Львів", what: "Школа, 0-й клас", q: "Львів, вул. Малоголосківська, 30а", c: ["shkola", "nulovyi"] },
+  { a: "вул. Наукова, 5а", city: "Львів", what: "Садочок", q: "Львів, вул. Наукова, 5а", c: ["sadok"] },
+  { a: "вул. Зелена, 115а", city: "Львів", what: "Школа", q: "Львів, вул. Зелена, 115а", c: ["shkola"] },
+  { a: "вул. Широка, 3а", city: "Брюховичі", what: "Школа, 0-й клас", q: "Брюховичі, вул. Широка, 3а", c: ["shkola", "nulovyi"] },
+];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "GlobalKids",
+  telephone: "+380674081655",
+  email: "marketing@globalkids.ua",
+  address: [
+    { "@type": "PostalAddress", streetAddress: "вул. Малоголосківська, 30а", addressLocality: "Львів", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "вул. Наукова, 5а", addressLocality: "Львів", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "вул. Зелена, 115а", addressLocality: "Львів", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "вул. Широка, 3а", addressLocality: "Брюховичі", addressCountry: "UA" },
+  ],
+  sameAs: [ig, fb, yt],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <!-- 1. HERO -->
+  <Section id="hero" rec="R-001, R-002, S-R014" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title"><span class="hero__t1">Від 2 років до 9 класу.</span> <span class="hero__t2">Садочок, школа і гімназія GlobalKids у Львові</span></h1>
+        <p class="lead hero__lead">Садочок, нульовий клас, школа і гімназія Middle — в одній екосистемі у Львові та Брюховичах. Оберіть вік дитини.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn" href={tel} data-rec="R-002">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Записатися на екскурсію
+        </a>
+        <a class="textlink" href="#probni-dni">2 безкоштовні дні</a>
+      </div>
+      <figure class="hero__pupil">
+        <Picture src={pupil} alt="Учень GlobalKids за партою" formats={["avif", "webp"]} fallbackFormat="webp" widths={[480, 800, 1320]} sizes="(min-width: 900px) 42vw, 90vw" loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+      <div class="hero__line"><GrowthLine /></div>
+    </div>
+  </Section>
+
+  <!-- 2. NAPRIAMY -->
+  <Section id="napriamy" rec="R-011" class="napriamy">
+    <div class="container">
+      <h2 class="h2">Оберіть напрям за віком дитини</h2>
+      <div class="rows">
+        {rows.map((r) => (
+          <article class={`row row--${r.cls}`} id={`napriamy-${r.id}`} style={`--from:${r.from};--to:${r.to}`} data-reveal tabindex="-1">
+            <div class="row__track" aria-hidden="true"><span class="row__bar"></span></div>
+            <p class="row__age"><span class="num">{r.age}</span> <span class="row__unit">{r.unit}</span></p>
+            <div class="row__main">
+              <h3 class="h3">{r.name}</h3>
+              <ul class="facts">{r.facts.map((f) => <li>{f}</li>)}</ul>
+            </div>
+            <div class="row__side">
+              {r.price
+                ? <p class="row__price"><span class="num-s">{r.price}</span> <span>{r.per}</span></p>
+                : <p class="row__price row__price--text">Вартість — за телефоном</p>}
+              <FutureLink note={note} class="fl-right">Детальніше</FutureLink>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="after" data-reveal>
+        <h3 class="h3">Після уроків</h3>
+        <ul class="after__list">
+          <li><FutureLink note={note}>Гуртки</FutureLink><span>для дітей від 2 років</span></li>
+          <li><FutureLink note={note}>Табори</FutureLink><span>пригоди, лідерство та командний досвід</span></li>
+          <li><FutureLink note={note}>Події</FutureLink><span>для дітей, батьків і педагогів</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. BEZPEKA -->
+  <Section id="bezpeka" rec="R-009" class="bezpeka">
+    <div class="container">
+      <h2 class="h2">Безпека — на всіх локаціях</h2>
+      <ul class="safety">
+        {safety.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 4. DEN -->
+  <Section id="den" class="den">
+    <div class="container">
+      <h2 class="h2">Що входить у повний день 9:00–19:00</h2>
+      <div class="dayscale" role="img" aria-label="Шкільний день: з 9:00 до 19:00">
+        <div class="dayscale__bar"><span>10 годин у школі</span></div>
+        <div class="dayscale__ends"><span>9:00</span><span>19:00</span></div>
+      </div>
+      <div class="den__grid">
+        <div class="den__list">
+          <h3 class="h3">Входить у вартість</h3>
+          <ul class="hair">
+            {included.map((i) => <li>{i}</li>)}
+          </ul>
+          <details class="courses">
+            <summary>Усі авторські курси</summary>
+            <div class="courses__body">
+              <p class="courses__t">Авторські курси школи</p>
+              <ul class="chips">{courses.map((c) => <li>{c}</li>)}</ul>
+              <p class="courses__t">Факультативи</p>
+              <ul class="chips">{electives.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </details>
+        </div>
+        <figure class="den__photo">
+          <Picture src={team} alt="Команда GlobalKids" formats={["avif", "webp"]} fallbackFormat="jpg" widths={[640, 960, 1360]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. VARTIST -->
+  <Section id="vartist" rec="R-002, R-011" class="vartist">
+    <div class="container">
+      <h2 class="h2">Вартість — відкрито, у гривнях за курсом НБУ</h2>
+      <ul class="prices">
+        <li class="price price--sadok" data-reveal><span class="price__bar" aria-hidden="true"></span><span class="price__for">Садочок, 2–5 років</span><span class="num">17 000 грн</span><span class="price__per">на місяць</span></li>
+        <li class="price price--nulovyi" data-reveal><span class="price__bar" aria-hidden="true"></span><span class="price__for">Нульовий клас</span><span class="num">$5 000</span><span class="price__per">на рік</span></li>
+        <li class="price price--shkola" data-reveal><span class="price__bar" aria-hidden="true"></span><span class="price__for">Школа, 0–9 класи</span><span class="num">$6 500</span><span class="price__per">на рік</span></li>
+      </ul>
+      <div class="vartist__notes">
+        <p>Оплата — у гривнях за офіційним курсом НБУ на момент оплати.</p>
+        <p>Знижки: сімейна 5 % (друга дитина) і 10 % (третя), для дітей УБД — 10 %, річна оплата одним платежем — 5 %. Знижки не сумуються, максимум — 10 %.</p>
+        <p>GlobalKids Middle, 5–9 класи — вартість уточнюйте за телефоном.</p>
+      </div>
+      <div class="vartist__actions">
+        <a class="btn" href={tel} data-rec="R-002">Записатися на екскурсію</a>
+        <FutureLink note={note}>Усі ціни</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. VIDGUKY -->
+  <Section id="vidguky" rec="R-009, S-R015" class="vidguky">
+    <div class="container">
+      <h2 class="h2">Батьки про GlobalKids</h2>
+      <div class="quotes">
+        {quotes.map((q, i) => (
+          <figure class={`quote${i === 0 ? " quote--lead" : ""}`}>
+            <blockquote><p>«{q.t}»</p></blockquote>
+            <figcaption>{q.w}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="licence">Працюємо за ліцензіями №1293 та №1512</p>
+    </div>
+  </Section>
+
+  <!-- 7. PROBNI DNI -->
+  <Section id="probni-dni" class="probni">
+    <div class="container probni__grid">
+      <h2 class="probni__title"><span class="probni__num">2</span> <span class="probni__txt">безкоштовні дні</span></h2>
+      <div class="probni__body">
+        <p class="lead">Тест-драйв екосистеми GlobalKids: повний день у майбутньому класі, сніданки, обіди, гуртки. А ще — персональна екскурсія.</p>
+        <div class="probni__actions">
+          <a class="btn btn--signal" href={tel} data-rec="R-002">Записатися на екскурсію</a>
+          <p class="probni__cap">Дзвінок — і ми домовляємося про екскурсію та 2 безкоштовні дні.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. VSTUP -->
+  <Section id="vstup" rec="R-002, R-011" class="vstup">
+    <div class="container">
+      <h2 class="h2">Вступ за 6 кроків</h2>
+      <ol class="steps">
+        {steps.map(([t, d], i) => (
+          <li class="step" data-reveal style={`--i:${i}`}>
+            <span class="step__n num">{i + 1}</span>
+            <h3 class="step__t">{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="vstup__actions">
+        <a class="btn" href={tel} data-rec="R-002">Записатися на екскурсію</a>
+        <FutureLink note={note}>Детальніше про вступ</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 9. KONTAKTY -->
+  <Section id="kontakty" rec="R-002, R-007" class="kontakty">
+    <div class="container">
+      <h2 class="h2">Контакти й адреси</h2>
+      <div class="kontakty__grid">
+        <div class="kontakty__contacts">
+          <p class="kontakty__phone"><a href={tel}>+38&nbsp;067&nbsp;408&nbsp;16&nbsp;55</a></p>
+          <ul class="contact-list">
+            <li><span>E-mail</span><a href="mailto:marketing@globalkids.ua">marketing@globalkids.ua</a></li>
+            <li><span>Instagram</span><a href={ig} target="_blank" rel="noopener noreferrer">@_globalkids_<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+            <li><span>Facebook</span><a href={fb} target="_blank" rel="noopener noreferrer">GlobalKidsLviv<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+          </ul>
+          <p class="kontakty__hours">Садочок працює 8:30–19:00, школа — 9:00–19:00.</p>
+          <a class="btn" href={tel} data-rec="R-002">Записатися на екскурсію</a>
+        </div>
+        <ul class="places">
+          {places.map((p) => (
+            <li class="place">
+              <span class="place__marks" aria-hidden="true">{p.c.map((c) => <i class={`mark mark--${c}`}></i>)}</span>
+              <div class="place__t">
+                <p class="place__a">{p.a}, {p.city}</p>
+                <p class="place__w">{p.what}</p>
+              </div>
+              <a class="place__route" href={route(p.q)} target="_blank" rel="noopener noreferrer">Маршрут<span class="visually-hidden">: {p.a}, {p.city} (відкриється в новій вкладці)</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FOOTER -->
+  <footer slot="footer" class="footer on-dark" data-rec="R-009">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__brand">GlobalKids</p>
+        <nav class="footer__map" aria-label="Розділи сайту">
+          <ul class="footer__steps">
+            <li class="fs fs--sadok"><FutureLink note={note}>Садочок</FutureLink></li>
+            <li class="fs fs--nulovyi"><FutureLink note={note}>Нульовий клас</FutureLink></li>
+            <li class="fs fs--shkola"><FutureLink note={note}>Школа</FutureLink></li>
+            <li class="fs fs--middle"><FutureLink note={note}>GlobalKids Middle</FutureLink></li>
+          </ul>
+          <ul class="footer__more">
+            <li><FutureLink note={note}>Гуртки</FutureLink></li>
+            <li><FutureLink note={note}>Табори</FutureLink></li>
+            <li><FutureLink note={note}>Події</FutureLink></li>
+            <li><FutureLink note={note}>Вартість</FutureLink></li>
+            <li><FutureLink note={note}>Вступ</FutureLink></li>
+            <li><FutureLink note={note}>Про нас</FutureLink></li>
+            <li><FutureLink note={note}>Політика конфіденційності</FutureLink></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__cols">
+        <address class="footer__addr">
+          <p>Львів, вул. Малоголосківська, 30а</p>
+          <p>Львів, вул. Наукова, 5а</p>
+          <p>Львів, вул. Зелена, 115а</p>
+          <p>Брюховичі, вул. Широка, 3а</p>
+        </address>
+        <ul class="footer__contacts">
+          <li><span>Телефон</span><a href={tel}>+38 067 408 16 55</a></li>
+          <li><span>E-mail</span><a href="mailto:marketing@globalkids.ua">marketing@globalkids.ua</a></li>
+          <li><span>Instagram</span><a href={ig} target="_blank" rel="noopener noreferrer">@_globalkids_<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+          <li><span>Facebook</span><a href={fb} target="_blank" rel="noopener noreferrer">GlobalKidsLviv<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+          <li><span>YouTube</span><a href={yt} target="_blank" rel="noopener noreferrer">@globalkids-ua<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+        </ul>
+      </div>
+      <p class="footer__lic">Працюємо за ліцензіями №1293 та №1512</p>
+    </div>
+  </footer>
+
+  <div class="dock" data-dock data-rec="R-003" slot="footer">
+    <a class="btn btn--dock" href={tel}>Подзвонити</a>
+    <a class="btn btn--ghost btn--dock" href={ig} target="_blank" rel="noopener noreferrer">Написати<span class="visually-hidden"> в Instagram (відкриється в новій вкладці)</span></a>
+  </div>
+</Base>

@@ -1,0 +1,44 @@
+---
+const tel = "tel:+380674081655";
+const links = [
+  ["Напрями", "#napriamy"],
+  ["Безпека", "#bezpeka"],
+  ["Вартість", "#vartist"],
+  ["Вступ", "#vstup"],
+  ["Контакти", "#kontakty"],
+];
+---
+<header class="site-header" data-rec="R-005, R-006">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="GlobalKids — на початок сторінки">
+      <img src="/logo.svg" alt="GlobalKids" width="184" height="40" />
+    </a>
+    <nav class="site-header__nav" aria-label="Основне меню">
+      <ul>
+        {links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+      </ul>
+    </nav>
+    <a class="site-header__phone" href={tel}>
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="site-header__phone-text" aria-hidden="true">+38 067 408 16 55</span>
+      <span class="visually-hidden">Подзвонити +380674081655</span>
+    </a>
+    <a class="btn btn--sm site-header__cta" href={tel} data-rec="R-002, S-R013">Записатися на екскурсію</a>
+    <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-menu-btn>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="growth-rule" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="menu" id="menu" data-menu>
+    <nav class="menu__panel" aria-label="Меню для телефона">
+      <ul>
+        {links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+      </ul>
+      <a class="btn btn--block" href={tel}>Записатися на екскурсію</a>
+      <p class="menu__soc">
+        <a href="https://www.instagram.com/_globalkids_/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+        <a href="https://www.facebook.com/GlobalKidsLviv" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+      </p>
+    </nav>
+  </div>
+</header>

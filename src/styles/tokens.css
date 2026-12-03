@@ -1,0 +1,59 @@
+/* Hallmark · shape: growth-line index · genre: playful · theme: custom · job: book · idea: "Кільце GlobalKids, розгорнуте в лінію росту від 2 років до 9 класу" · vibe: "світло, ясно, кольорово, по-дорослому спокійно" */
+/* paper: #F7F4FB · accent: #952DF4 · display: Fixel Display · body: Fixel Text · hero: H1 на світлому тлі, учень за партою стоїть на лінії росту, чотири мазки логотипа на всю ширину · nav: логотип, 5 якорів, телефон текстом, одна кнопка, 4-колірна лінія замість hairline · footer: темний, лінія росту як карта розділів, адреси, ліцензії · imagery: client photos · signature: лінія росту з чотирьох мазків логотипа */
+/* axes: light/grotesk-heavy/chromatic-violet · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, motion limited to 4 CSS effects by concept */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md). Colors below are the approved palette of design/concept.md. */
+
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  /* colour roles */
+  --color-bg: #F7F4FB;
+  --color-well: #EFE8F7;
+  --color-line: #D9D0E6;
+  --color-text: #1F1233;
+  --color-text-2: #5B5070;
+  --color-accent: #952DF4;
+  --color-accent-hover: #7A1BD2;
+  --color-signal: #FFDC00;
+  --color-dark: #1F1233;
+  --color-on-dark: #F7F4FB;
+  --color-on-dark-2: #CFC6DD;
+  /* growth steps (bars and marks only) */
+  --step-sadok: #6ECD00;
+  --step-nulovyi: #FFDC00;
+  --step-shkola: #952DF4;
+  --step-middle: #FA4600;
+
+  /* type */
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --fs-display: clamp(44px, calc(44px + 60 * (100vw - 390px) / 1050), 104px);
+  --fs-sub: clamp(20px, calc(20px + 16 * (100vw - 390px) / 1050), 36px);
+  --fs-h2: clamp(34px, calc(34px + 22 * (100vw - 390px) / 1050), 56px);
+  --fs-num: clamp(40px, calc(40px + 24 * (100vw - 390px) / 1050), 64px);
+  --fs-h3: clamp(22px, calc(22px + 4 * (100vw - 390px) / 1050), 26px);
+  --fs-lead: clamp(19px, calc(19px + 2 * (100vw - 390px) / 1050), 21px);
+  --fs-body: clamp(16px, calc(16px + 1 * (100vw - 390px) / 1050), 17px);
+  --fs-small: 14px;
+
+  /* shape and space */
+  --radius: 20px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 64px; --s8: 96px; --s9: 144px;
+  --gap: 16px;
+  --header-h: 64px;
+  --dock-h: 72px;
+  --container: 1360px;
+  --space: clamp(16px, 4vw, 64px);
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+}
+@media (min-width: 768px) { :root { --gap: 24px; --header-h: 72px; } }

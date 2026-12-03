@@ -1,0 +1,27 @@
+---
+// Signature: four strokes of the logo ring as four steps from 2 years to 9th grade.
+// Scale = 14 cells: ages 2,3,4,5 then grades 0..9. Strokes are links to their rows in #napriamy.
+const bands = [
+  { id: "sadochok", name: "Садочок", age: "2–5 років", from: 1, to: 5, row: 1, cls: "sadok" },
+  { id: "nulovyi", name: "0-й клас", age: "", from: 5, to: 6, row: 1, cls: "nulovyi" },
+  { id: "shkola", name: "Школа", age: "0–9 класи", from: 5, to: 15, row: 2, cls: "shkola" },
+  { id: "middle", name: "Middle", age: "5–9 класи", from: 10, to: 15, row: 3, cls: "middle" },
+];
+const scale = ["2", "3", "4", "5 років", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9 клас"];
+---
+<nav class="gl" aria-label="Оберіть вік дитини">
+  <ol class="gl__bands">
+    {bands.map((b, i) => (
+      <li class={`gl__item gl__item--${b.cls}`} style={`--from:${b.from};--to:${b.to};--row:${b.row};--i:${i}`}>
+        <a class="gl__band" href={`#napriamy-${b.id}`}>
+          <span class="gl__bar" aria-hidden="true"></span>
+          <span class="gl__name">{b.name}</span>
+          {b.age && <span class="gl__age">{b.age}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+  <ol class="gl__scale" aria-hidden="true">
+    {scale.map((t, i) => <li class={i === 4 ? "is-split" : ""}>{t}</li>)}
+  </ol>
+</nav>
